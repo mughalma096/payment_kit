@@ -1,0 +1,10 @@
+.bundle/
+.ruby-version
+.yardoc/
+_yardoc/
+coverage/
+pkg/
+tmp/
+vendor/bundle/
+*.gem
+.DS_Store

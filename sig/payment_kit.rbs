@@ -1,0 +1,57 @@
+module PaymentKit
+  VERSION: String
+
+  def self.configuration: -> Configuration
+  def self.configure: { (Configuration) -> void } -> Configuration
+  def self.reset_configuration!: -> Configuration
+
+  class Error < StandardError
+    attr_reader status: Integer?
+    attr_reader body: String?
+    attr_reader request_id: String?
+  end
+
+  class AuthenticationError < Error
+  end
+
+  class InvalidRequestError < Error
+  end
+
+  class RateLimitError < Error
+  end
+
+  class APIError < Error
+  end
+
+  class APIConnectionError < Error
+  end
+
+  class Configuration
+    attr_accessor secret_key: String?
+    attr_accessor account_id: String?
+    attr_accessor api_host: String?
+    attr_accessor base_url: String?
+    attr_accessor open_timeout: Integer?
+    attr_accessor read_timeout: Integer?
+    attr_accessor max_retries: Integer?
+    attr_accessor signing_secret: String?
+
+    def resolved_base_url: -> String
+  end
+
+  class Client
+    def initialize: (
+      ?secret_key: String?,
+      ?account_id: String?,
+      ?base_url: String?,
+      ?api_host: String?,
+      ?open_timeout: Integer?,
+      ?read_timeout: Integer?,
+      ?max_retries: Integer?,
+      ?signing_secret: String?,
+      ?configuration: Configuration?
+    ) -> void
+
+    def verify_webhook: (String payload, String? signature, ?secret: String?) -> Hash[String, untyped]
+  end
+end
