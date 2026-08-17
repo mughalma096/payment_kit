@@ -41,4 +41,16 @@ RSpec.describe PaymentKit::Configuration do
       expect { config.resolved_base_url }.to raise_error(PaymentKit::InvalidRequestError, /account_id/)
     end
   end
+
+  describe "signing secrets" do
+    it "exposes singular signing_secret as the first secret" do
+      config.signing_secrets = %w[whsec_a whsec_b]
+      expect(config.signing_secret).to eq("whsec_a")
+    end
+
+    it "assigns singular signing_secret as a one-element list" do
+      config.signing_secret = "whsec_only"
+      expect(config.signing_secrets).to eq(["whsec_only"])
+    end
+  end
 end

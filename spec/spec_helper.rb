@@ -12,4 +12,20 @@ RSpec.configure do |config|
   config.expect_with :rspec do |c|
     c.syntax = :expect
   end
+
+  # Isolate AS::Notifications subscribers between examples (global backend design).
+  config.around do |example|
+    original_notifier = ActiveSupport::Notifications.notifier
+    ActiveSupport::Notifications.notifier = ActiveSupport::Notifications::Fanout.new
+    PaymentKit.reset_configuration!
+    PaymentKit.adapter = PaymentKit::NotificationAdapter
+    PaymentKit.backend = ActiveSupport::Notifications
+    PaymentKit.namespace = PaymentKit::Namespace.new("payment_kit.")
+    PaymentKit::Instrumentation.reset!
+    example.run
+  ensure
+    ActiveSupport::Notifications.notifier = original_notifier
+    PaymentKit.reset_configuration!
+    PaymentKit::Instrumentation.reset!
+  end
 end

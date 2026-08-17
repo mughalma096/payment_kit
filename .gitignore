@@ -3,6 +3,8 @@
 .yardoc/
 _yardoc/
 coverage/
+doc/
+.rdoc/
 pkg/
 tmp/
 vendor/bundle/
