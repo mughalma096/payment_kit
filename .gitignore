@@ -1,4 +1,5 @@
 .bundle/
+.rspec_status
 .ruby-version
 .yardoc/
 _yardoc/
